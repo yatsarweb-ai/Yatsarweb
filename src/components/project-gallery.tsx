@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { featuredProjects } from '@/lib/featured-projects';
 import styles from './project-gallery.module.css';
+import { refreshScrollTriggers } from '@/lib/refresh-scroll-triggers';
 
 function ProjectName({ name }: { name: string }) {
   return (
@@ -137,7 +138,7 @@ export default function ProjectGallery({
       });
       cleanup = () => media.revert();
       await document.fonts.ready;
-      if (!disposed) ScrollTrigger.refresh();
+      if (!disposed) refreshScrollTriggers(ScrollTrigger);
     }
     setup().catch(() => cleanup?.());
     return () => {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, type RefObject } from 'react';
+import { refreshScrollTriggers } from '@/lib/refresh-scroll-triggers';
 
 export default function useScrollReveals(scope: RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -73,7 +74,7 @@ export default function useScrollReveals(scope: RefObject<HTMLElement | null>) {
       });
       cleanup = () => media.revert();
       await document.fonts.ready;
-      if (!disposed) ScrollTrigger.refresh();
+      if (!disposed) refreshScrollTriggers(ScrollTrigger);
     }
 
     setup().catch(() => cleanup?.());

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { serviceDetails } from '@/lib/service-details';
 import styles from './service-section.module.css';
+import { refreshScrollTriggers } from '@/lib/refresh-scroll-triggers';
 
 const icons = [Code2, ShoppingBag, PanelsTopLeft, Workflow];
 
@@ -100,7 +101,7 @@ export default function ServiceSection() {
         context.revert();
       };
       document.fonts.ready.then(() => {
-        if (!disposed) ScrollTrigger.refresh();
+        if (!disposed) refreshScrollTriggers(ScrollTrigger);
       });
     }
     void setup();
@@ -164,7 +165,8 @@ export default function ServiceSection() {
                         sizes="(max-width: 767px) 90vw, 45vw"
                         onLoad={() => {
                           void import('gsap/ScrollTrigger').then(
-                            ({ ScrollTrigger }) => ScrollTrigger.refresh(),
+                            ({ ScrollTrigger }) =>
+                              refreshScrollTriggers(ScrollTrigger),
                           );
                         }}
                       />

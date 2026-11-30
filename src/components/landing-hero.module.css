@@ -6,10 +6,23 @@
   background-color: #f1f4fa;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.025'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 92% 8%, #b7c9f4 0%, transparent 62%),
+    radial-gradient(
+      ellipse at 92% 8%,
+      var(--hero-blue, #b7c9f4) 0%,
+      transparent 62%
+    ),
     radial-gradient(ellipse at 8% 35%, #f1f4fa 0%, transparent 68%),
-    linear-gradient(135deg, #f1f4fa 8%, #dfe8f8 62%, #f1f4fa 100%);
-  background-size: 160px 160px, auto, auto, auto;
+    linear-gradient(
+      135deg,
+      #f1f4fa 8%,
+      var(--hero-mid, #dfe8f8) 62%,
+      #f1f4fa 100%
+    );
+  background-size:
+    160px 160px,
+    auto,
+    auto,
+    auto;
   color: #090909;
   font-family: var(--font-manrope), Arial, sans-serif;
 }
@@ -304,7 +317,24 @@
 }
 @media (max-width: 767px) {
   .scene {
-    --grass-bottom: 22svh;
+    --grass-bottom: 31svh;
+    --hero-blue: #dfe8f8;
+    --hero-mid: #edf2fa;
+  }
+  .scene .talk {
+    display: none;
+  }
+  .scene .menuButton {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+  }
+  .scene .menuDots {
+    margin-left: 0;
+    gap: 5px;
   }
   .header {
     padding: 16px 20px;
@@ -351,9 +381,39 @@
     max-width: 100%;
   }
   .isotype {
-    width: 34vw;
+    width: 39.1vw;
+  }
+  .grassVersion {
+    z-index: 1;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='soft' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3C/defs%3E%3Cpath fill='white' filter='url(%23soft)' d='M-40 220 C20 180 80 180 140 220 S260 260 320 220 S420 180 440 220 L440 800 H-40Z'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='soft' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3C/defs%3E%3Cpath fill='white' filter='url(%23soft)' d='M-40 220 C20 180 80 180 140 220 S260 260 320 220 S420 180 440 220 L440 800 H-40Z'/%3E%3C/svg%3E");
+    mask-size: 120% 300%;
+    -webkit-mask-size: 120% 300%;
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    mask-position: 40% 0%;
+    -webkit-mask-position: 40% 0%;
+    animation: mobile-grass-wave 9s ease-in-out 4.2s infinite both;
+    animation-play-state: paused;
+  }
+  .isotype[data-wave-running='true'] .grassVersion {
+    animation-play-state: running;
+  }
+  .hills {
+    width: 120%;
+  }
+  .grassFade {
+    height: calc(var(--grass-bottom) + 28px);
+    background: linear-gradient(
+      to bottom,
+      rgb(8 11 18 / 0),
+      rgb(8 11 18 / 10%) 10px,
+      #080b12 28px,
+      #080b12
+    );
   }
   .side {
+    display: contents;
     width: auto;
     max-width: 100%;
     font-size: 0.68rem;
@@ -362,7 +422,37 @@
   .globe {
     width: 60px;
     height: 60px;
-    bottom: calc(100% + 12px);
+    top: 104px;
+    right: 20px;
+    bottom: auto;
+    animation: enter 0.8s 3.3s cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+  .side p {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    text-align: right;
+    animation: enter 0.8s 3.3s cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+}
+@keyframes mobile-grass-wave {
+  0%,
+  12%,
+  100% {
+    mask-position: 40% 0%;
+    -webkit-mask-position: 40% 0%;
+  }
+  46%,
+  58% {
+    mask-position: 60% 100%;
+    -webkit-mask-position: 60% 100%;
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .isotype .grassVersion {
+    animation: none;
+    mask-image: radial-gradient(transparent, transparent);
+    -webkit-mask-image: radial-gradient(transparent, transparent);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -373,6 +463,10 @@
   .side,
   .isotype,
   .wordStrip {
+    animation: none;
+  }
+  .side p,
+  .globe {
     animation: none;
   }
 }

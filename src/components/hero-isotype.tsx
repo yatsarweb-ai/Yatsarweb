@@ -14,6 +14,7 @@ export default function HeroIsotype() {
       bottom = grass.current;
     if (!host || !top || !bottom) return;
     const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile = matchMedia('(max-width: 767px)');
     let frame = 0,
       x = 0,
       y = 0,
@@ -50,7 +51,7 @@ export default function HeroIsotype() {
         frame = requestAnimationFrame(paint);
     };
     const move = (event: PointerEvent) => {
-      if (media.matches) return;
+      if (media.matches || mobile.matches) return;
       const rect = host.getBoundingClientRect(),
         imageRect = top.getBoundingClientRect();
       targetX = event.clientX - imageRect.left;
@@ -63,6 +64,7 @@ export default function HeroIsotype() {
       if (!frame) frame = requestAnimationFrame(paint);
     };
     const leave = () => {
+      if (mobile.matches) return;
       targetRadius = 0;
       if (!frame) frame = requestAnimationFrame(paint);
     };
@@ -80,9 +82,33 @@ export default function HeroIsotype() {
       targetRadius = radius = 0;
       targetX = x;
       targetY = y;
+      if (mobile.matches) {
+        for (const image of [top, bottom]) {
+          image.style.removeProperty('mask-image');
+          image.style.removeProperty('-webkit-mask-image');
+        }
+        return;
+      }
       paint();
     };
-    media.addEventListener('change', cancel);
+    let visible = false;
+    const syncWave = () => {
+      host.dataset.waveRunning = String(
+        visible && !document.hidden && mobile.matches && !media.matches,
+      );
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncWave();
+    });
+    const preferenceChange = () => {
+      cancel();
+      syncWave();
+    };
+    observer.observe(host);
+    mobile.addEventListener('change', preferenceChange);
+    document.addEventListener('visibilitychange', syncWave);
+    media.addEventListener('change', preferenceChange);
     return () => {
       cancelAnimationFrame(frame);
       host.removeEventListener('pointermove', move);
@@ -90,7 +116,10 @@ export default function HeroIsotype() {
       host.removeEventListener('pointerleave', leave);
       host.removeEventListener('pointerup', up);
       host.removeEventListener('pointercancel', leave);
-      media.removeEventListener('change', cancel);
+      media.removeEventListener('change', preferenceChange);
+      mobile.removeEventListener('change', preferenceChange);
+      document.removeEventListener('visibilitychange', syncWave);
+      observer.disconnect();
     };
   }, []);
   return (
