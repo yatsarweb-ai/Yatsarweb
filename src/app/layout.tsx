@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import SmoothScroll from '@/components/smooth-scroll';
+import 'lenis/dist/lenis.css';
 import './globals.css';
 const manrope = localFont({
   src: '../../public/fonts/Manrope-Variable.ttf',
@@ -42,7 +44,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es" className={`${manrope.variable} ${instrument.variable}`}>
-      <body>{children}</body>
+      <body>
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }

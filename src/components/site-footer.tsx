@@ -19,7 +19,7 @@ export default function SiteFooter() {
             aria-label="Navegación del pie de página"
           >
             <a href="#inicio">Inicio</a>
-            <a href="#proyectos">Proyectos</a>
+            <a href="/proyectos">Proyectos</a>
             <a href="#servicios">Servicios</a>
             <a href="#sobre-mi">Sobre mí</a>
             <a href="#contacto">Contacto</a>

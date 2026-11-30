@@ -1,9 +1,15 @@
 import Image from 'next/image';
 import styles from './official-logo.module.css';
 
-export default function OfficialLogo({ preload = false }: { preload?: boolean }) {
+export default function OfficialLogo({
+  preload = false,
+  className = '',
+}: {
+  preload?: boolean;
+  className?: string;
+}) {
   return (
-    <span className={styles.logo}>
+    <span className={`${styles.logo} ${className}`}>
       <Image
         src="/Contenido Grafico/logo.png"
         alt="YATSAR"

@@ -1,0 +1,95 @@
+.page {
+  min-height: 100svh;
+  background: #080b12;
+  color: #fff;
+}
+.intro {
+  padding: 176px 5vw 0;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  margin-bottom: 2vw;
+  color: #fff;
+  font-size: max(12.8px, 0.9vw);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.back svg {
+  transition: transform 300ms var(--ease-out);
+}
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.title {
+  min-width: 0;
+  font-size: clamp(40px, 13.2vw, 288px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: normal;
+}
+.mask {
+  display: flex;
+  overflow: hidden;
+  padding-bottom: 0.25em;
+  margin-bottom: -0.19em;
+}
+.mask > span {
+  display: inline-block;
+}
+.count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  align-self: stretch;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding-block: 1.2vw;
+  font-size: clamp(24px, 3.6vw, 72px);
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.arrow {
+  width: clamp(32px, 4vw, 72px);
+  height: clamp(32px, 4vw, 72px);
+  color: #2455f4;
+}
+@media (hover: hover) and (pointer: fine) {
+  .back:hover svg {
+    transform: translateX(-0.4em);
+  }
+}
+@media (max-width: 1023px) {
+  .intro {
+    padding-top: 128px;
+  }
+}
+@media (max-width: 767px) {
+  .intro {
+    padding-inline: 20px;
+  }
+  .back {
+    margin-bottom: 24px;
+  }
+  .titleRow {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .count {
+    flex-direction: row;
+    align-items: center;
+    align-self: flex-end;
+    gap: 20px;
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .back svg {
+    transition: none;
+  }
+}

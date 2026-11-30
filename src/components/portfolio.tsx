@@ -2,13 +2,16 @@
 
 import { useRef } from 'react';
 import LandingHero from './landing-hero';
-import ProjectCarousel from './project-carousel';
-import BusinessNeeds from './business-needs';
+import ProjectGallery from './project-gallery';
+import BrandSection from './brand-section';
+import ServiceSection from './service-section';
+import DemoReviews from './demo-reviews';
 import AboutTobias from './about-tobias';
 import WhatsAppButton from './whatsapp-button';
 import FinalContact from './final-contact';
 import SiteFooter from './site-footer';
 import useScrollReveals from './use-scroll-reveals';
+import WelcomeIntro from './welcome-intro';
 
 export default function Portfolio() {
   const root = useRef<HTMLDivElement>(null);
@@ -18,25 +21,30 @@ export default function Portfolio() {
   );
 
   return (
-    <div ref={root} id="inicio">
-      <a className="skip-link" href="#contenido">
-        Saltar al contenido
-      </a>
-      <main id="contenido">
-        <LandingHero contactLink={contactLink} />
+    <>
+      <WelcomeIntro contentRef={root} />
+      <div ref={root} id="inicio">
+        <a className="skip-link" href="#contenido">
+          Saltar al contenido
+        </a>
+        <main id="contenido">
+          <LandingHero />
 
-        <div className="featured-entry">
-          <ProjectCarousel />
-        </div>
+          <ProjectGallery />
 
-        <BusinessNeeds />
+          <BrandSection />
 
-        <AboutTobias />
+          <ServiceSection />
 
-        <FinalContact contactLink={contactLink} />
-      </main>
+          <DemoReviews />
 
-      <SiteFooter />
-    </div>
+          <AboutTobias />
+
+          <FinalContact contactLink={contactLink} />
+        </main>
+
+        <SiteFooter />
+      </div>
+    </>
   );
 }

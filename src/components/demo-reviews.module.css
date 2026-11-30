@@ -1,0 +1,179 @@
+.section {
+  padding: 16px 5vw 80px;
+  background: #080b12;
+  color: #fff;
+}
+.heading {
+  margin-bottom: 40px;
+  text-align: center;
+}
+.heading h2 {
+  max-width: 900px;
+  margin-inline: auto;
+  font-size: clamp(34px, 4.2vw, 60px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.window {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  height: 640px;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 10%,
+    #000 88%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 10%,
+    #000 88%,
+    transparent
+  );
+}
+.track {
+  align-self: start;
+  min-width: 0;
+  animation: reviews-up 64s linear infinite;
+  animation-play-state: paused;
+}
+.reverse {
+  animation-direction: reverse;
+  animation-duration: 72s;
+}
+.track:nth-child(3) {
+  animation-duration: 68s;
+}
+.section[data-running='true'] .track {
+  animation-play-state: running;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 20px;
+}
+.card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #273142;
+  border-radius: 18px;
+  background: #121925;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.avatar {
+  position: relative;
+  display: block;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #263146;
+}
+.person h3 {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19px;
+  letter-spacing: normal;
+}
+.stars {
+  display: flex;
+  gap: 3px;
+  margin-top: 16px;
+  color: #f7b739;
+}
+.card blockquote {
+  margin: 10px 0 0;
+  color: #c1c9d7;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 23px;
+}
+.compact {
+  display: none;
+}
+.compact .track {
+  animation: none;
+}
+@keyframes reviews-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+@media (max-width: 1023px) and (min-width: 768px) {
+  .window {
+    gap: 16px;
+  }
+  .group {
+    gap: 16px;
+    padding-bottom: 16px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .person {
+    gap: 9px;
+  }
+  .avatar {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 767px) {
+  .section {
+    padding: 48px 20px 64px;
+  }
+  .heading {
+    margin-bottom: 28px;
+  }
+  .desktop {
+    display: none;
+  }
+  .desktop .track {
+    animation: none;
+  }
+  .compact {
+    display: block;
+    height: 560px;
+  }
+  .compact .longTrack {
+    animation: reviews-up 192s linear infinite;
+    animation-play-state: paused;
+  }
+  .section[data-running='true'] .compact .longTrack {
+    animation-play-state: running;
+  }
+  .card {
+    padding: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    height: auto;
+    overflow: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .section .track,
+  .section .compact .longTrack {
+    animation: none;
+  }
+  .group[data-review-copy='1'] {
+    display: none;
+  }
+}
