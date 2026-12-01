@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, ArrowUpRight, X } from 'lucide-react';
+import { ArrowRight, X } from 'lucide-react';
 import OfficialLogo from './official-logo';
 import headerStyles from './landing-hero.module.css';
 import styles from './navigation-menu.module.css';
@@ -28,7 +28,9 @@ export default function NavigationMenu({ home = false }: { home?: boolean }) {
   const previousGutter = useRef<string | null>(null);
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [exiting, setExiting] = useState(false);
   const [notice, setNotice] = useState('');
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
 
   const restoreScroll = () => {
     if (previousOverflow.current !== null) {
@@ -53,7 +55,9 @@ export default function NavigationMenu({ home = false }: { home?: boolean }) {
     [],
   );
 
-  function show() {
+  function show(event: MouseEvent<HTMLButtonElement>) {
+    setKeyboardFocus(event.detail === 0);
+    setExiting(false);
     if (closing.current) clearTimeout(closing.current);
     previousOverflow.current ??= document.documentElement.style.overflow;
     previousGutter.current ??= document.documentElement.style.scrollbarGutter;
@@ -69,6 +73,7 @@ export default function NavigationMenu({ home = false }: { home?: boolean }) {
 
   function hide(afterClose?: () => void) {
     if (frame.current) cancelAnimationFrame(frame.current);
+    setExiting(true);
     setVisible(false);
     if (closing.current) clearTimeout(closing.current);
     closing.current = setTimeout(
@@ -79,7 +84,7 @@ export default function NavigationMenu({ home = false }: { home?: boolean }) {
         trigger.current?.focus({ preventScroll: true });
         afterClose?.();
       },
-      matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 280,
+      matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 440,
     );
   }
 
@@ -115,10 +120,13 @@ export default function NavigationMenu({ home = false }: { home?: boolean }) {
         ref={dialog}
         className={styles.dialog}
         data-visible={visible}
+        data-exiting={exiting}
+        data-keyboard={keyboardFocus}
         data-lenis-prevent
         aria-label="Menú de Yatsar"
         onKeyDown={(event) => {
           if (event.key !== 'Tab') return;
+          setKeyboardFocus(true);
           const controls = event.currentTarget.querySelectorAll<HTMLElement>(
             'a[href], button:not([disabled]), input:not([disabled])',
           );
@@ -135,6 +143,7 @@ export default function NavigationMenu({ home = false }: { home?: boolean }) {
           event.preventDefault();
           hide();
         }}
+        onPointerDown={() => setKeyboardFocus(false)}
         onClick={(event) => {
           if (
             event.target === event.currentTarget ||
@@ -167,12 +176,11 @@ export default function NavigationMenu({ home = false }: { home?: boolean }) {
                 }
                 className={styles.option}
                 style={{
-                  transitionDelay: visible ? `${50 + index * 22}ms` : '0ms',
+                  transitionDelay: visible ? `${60 + index * 30}ms` : '0ms',
                 }}
                 onClick={navigate}
               >
                 {label}
-                <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             ))}
           </nav>
@@ -185,9 +193,7 @@ export default function NavigationMenu({ home = false }: { home?: boolean }) {
               onSubmit={(event) => {
                 event.preventDefault();
                 // No endpoint is configured yet. Never report an unrecorded subscription.
-                setNotice(
-                  'El envío todavía no está disponible. Podés escribirnos por WhatsApp.',
-                );
+                setNotice('El envío todavía no está disponible.');
               }}
             >
               <label className={styles.srOnly} htmlFor="menu-email">
