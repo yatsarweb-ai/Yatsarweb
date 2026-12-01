@@ -30,7 +30,7 @@
   letter-spacing: inherit;
 }
 .brand {
-  color: #a9d6ff;
+  color: #3976ff;
   font-weight: 600;
 }
 .introduction {
@@ -38,14 +38,14 @@
   margin-top: 24px;
   color: #aeb7c7;
   font-size: 15px;
-  line-height: 1.85;
+  line-height: 1.6;
   text-wrap: pretty;
 }
 .introduction p + p {
-  margin-top: 12px;
+  margin-top: 8px;
 }
 .outlook {
-  color: #4778ff;
+  color: #fff;
   font-weight: 600;
 }
 .cards {
