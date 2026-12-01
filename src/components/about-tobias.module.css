@@ -41,12 +41,8 @@
   line-height: 1.6;
   text-wrap: pretty;
 }
-.introduction p + p {
-  margin-top: 8px;
-}
-.outlook {
-  color: #fff;
-  font-weight: 600;
+.introduction .brand {
+  font-weight: inherit;
 }
 .cards {
   grid-area: cards;
@@ -95,11 +91,31 @@
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   gap: 16px;
-  align-items: start;
+  align-items: center;
   padding: 18px 20px;
   border: 1px solid #252b37;
   border-radius: 16px;
   background: #0e121b;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card {
+    /* Keep hover movement independent of the GSAP reveal transform. */
+    transition:
+      translate 220ms var(--ease-out),
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+  .card:hover {
+    /* GSAP resets individual transforms inline; hover owns only translate. */
+    translate: 0 -5px !important;
+    border-color: rgb(71 120 255 / 55%);
+    box-shadow: 0 0 16px rgb(36 85 244 / 10%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover {
+    translate: none !important;
+  }
 }
 .emoji {
   display: grid;

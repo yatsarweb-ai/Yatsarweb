@@ -69,14 +69,9 @@ export default function AboutTobias() {
         <div className={styles.introduction}>
           <p data-scroll-reveal="left" data-reveal-delay="0.06">
             La curiosidad me trajo hasta acá. Las ganas de crear hicieron el resto.
-          </p>
-          <p data-scroll-reveal="left" data-reveal-delay="0.12">
-            Así nació <strong className={styles.brand}>YATSAR</strong>, mi espacio
-            para transformar ideas en sitios web que no solo se vean bien, sino
-            que tengan algo que contar.
-          </p>
-          <p data-scroll-reveal="left" data-reveal-delay="0.18">
-            <strong className={styles.outlook}>Y esto recién empieza.</strong>
+            Así nació <span className={styles.brand}>YATSAR</span>, mi espacio para
+            transformar ideas en sitios web que no solo se vean bien, sino que
+            tengan algo que contar. Y esto recién empieza.
           </p>
         </div>
         <figure
