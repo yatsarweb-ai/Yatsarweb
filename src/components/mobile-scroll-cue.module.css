@@ -1,0 +1,57 @@
+.cue {
+  display: none;
+}
+@media (max-width: 767px) {
+  .cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 40px 20px 16px;
+    background: #080b12;
+    color: #fff;
+    text-align: center;
+  }
+  .cue p {
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 14px;
+    letter-spacing: 0.035em;
+  }
+  .bars {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    height: 22px;
+  }
+  .bars > span {
+    display: block;
+    height: 3px;
+    background: #2455f4;
+    opacity: 0.28;
+    animation: descend 3.2s ease-in-out infinite both;
+    animation-play-state: paused;
+  }
+  .cue[data-running='true'] .bars > span {
+    animation-play-state: running;
+  }
+}
+@keyframes descend {
+  0% {
+    opacity: 0.28;
+  }
+  30% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    opacity: 0.28;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cue .bars > span {
+    animation: none;
+    opacity: 0.65;
+  }
+}

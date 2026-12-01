@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import LandingHero from './landing-hero';
+import MobileScrollCue from './mobile-scroll-cue';
 import ProjectGallery from './project-gallery';
 import BrandSection from './brand-section';
 import ServiceSection from './service-section';
@@ -29,6 +30,8 @@ export default function Portfolio() {
         </a>
         <main id="contenido">
           <LandingHero />
+
+          <MobileScrollCue />
 
           <ProjectGallery />
 

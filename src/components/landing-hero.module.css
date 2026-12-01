@@ -234,9 +234,6 @@
   mask-image: radial-gradient(transparent, transparent);
   -webkit-mask-image: radial-gradient(transparent, transparent);
 }
-.futureIndicator {
-  display: none;
-}
 .side {
   position: relative;
   grid-column: 3;
@@ -347,50 +344,6 @@
       transparent 72%
     );
   }
-  .futureIndicator {
-    position: absolute;
-    top: calc(100% + 22px);
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-    width: max-content;
-    max-width: calc(100vw - 40px);
-    color: #43516a;
-    font-size: 8.5px;
-    font-weight: 600;
-    line-height: 1.5;
-    letter-spacing: 0.16em;
-    white-space: nowrap;
-  }
-  .futurePulse {
-    position: relative;
-    display: block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #2455f4;
-  }
-  .futurePulse::before,
-  .futurePulse::after {
-    content: '';
-    position: absolute;
-    inset: -5px;
-    border: 1px solid rgb(36 85 244 / 45%);
-    border-radius: 50%;
-    opacity: 0;
-    animation: future-ripple 4s linear infinite;
-    animation-play-state: paused;
-  }
-  .futurePulse::after {
-    animation-delay: 2s;
-  }
-  .isotype[data-wave-running='true'] .futurePulse::before,
-  .isotype[data-wave-running='true'] .futurePulse::after {
-    animation-play-state: running;
-  }
   .scene .talk {
     display: none;
   }
@@ -470,7 +423,7 @@
     animation-play-state: running;
   }
   .hills {
-    width: 120%;
+    width: 160%;
   }
   .grassFade {
     height: calc(var(--grass-bottom) + 28px);
@@ -518,21 +471,7 @@
     -webkit-mask-position: 60% 100%;
   }
 }
-@keyframes future-ripple {
-  from {
-    transform: scale(0.35);
-    opacity: 0.55;
-  }
-  to {
-    transform: scale(1.9);
-    opacity: 0;
-  }
-}
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
-  .isotype .futurePulse::before,
-  .isotype .futurePulse::after {
-    animation: none;
-  }
   .isotype .grassVersion {
     animation: none;
     mask-image: radial-gradient(transparent, transparent);
