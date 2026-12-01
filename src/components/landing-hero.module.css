@@ -323,8 +323,11 @@
     /* Trim 65% of the existing 31svh tail plus the gallery's 64px top padding.
        Moving both the section end and the grass anchor preserves the cover. */
     --mobile-tail-trim: calc(20.15svh + 41.6px);
+    /* The opaque hill silhouette spans about 68vw in this portrait PNG.
+       Fade its lower 30% and trim the section equally, keeping the crest fixed. */
+    --mobile-grass-trim: 20.4vw;
     --grass-bottom: max(0px, calc(31svh - var(--mobile-tail-trim)));
-    height: calc(125svh - var(--mobile-tail-trim) - 80px);
+    height: calc(125svh - var(--mobile-tail-trim) - 80px - var(--mobile-grass-trim));
     min-height: calc(39.1vw + 128px);
     --hero-blue: #dfe8f8;
     --hero-mid: #edf2fa;
@@ -433,7 +436,7 @@
   .mobileHills {
     display: block;
     position: absolute;
-    inset: auto 0 var(--grass-bottom);
+    inset: auto 0 calc(var(--grass-bottom) - var(--mobile-grass-trim));
     aspect-ratio: 3 / 4;
     pointer-events: none;
   }
@@ -444,12 +447,13 @@
     object-fit: contain;
   }
   .grassFade {
-    height: calc(var(--grass-bottom) + 28px);
+    height: calc(var(--grass-bottom) + 64px);
     background: linear-gradient(
       to bottom,
       rgb(8 11 18 / 0),
-      rgb(8 11 18 / 10%) 10px,
-      #080b12 28px,
+      rgb(8 11 18 / 12%) 16px,
+      rgb(8 11 18 / 55%) 40px,
+      #080b12 64px,
       #080b12
     );
   }
@@ -478,7 +482,7 @@
 }
 @media (min-width: 500px) and (max-width: 767px) {
   .scene {
-    min-height: calc(50svh + 100vw);
+    min-height: calc(50svh + 100vw - var(--mobile-grass-trim));
   }
 }
 @keyframes mobile-grass-wave {
