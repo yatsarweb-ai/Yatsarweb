@@ -63,6 +63,27 @@
   overflow: hidden;
   border-radius: 22px;
   background: #111722;
+  /* Independent translate preserves GSAP's entrance transform.
+     The delay lets its 550ms reveal + 120ms stagger finish first. */
+  animation: portrait-float 6s ease-in-out 700ms infinite;
+  animation-play-state: paused;
+}
+.portrait[data-floating='true'] {
+  animation-play-state: running;
+}
+@keyframes portrait-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait {
+    animation: none;
+  }
 }
 .portrait img {
   width: 100%;

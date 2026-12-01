@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import styles from './about-tobias.module.css';
 
@@ -35,6 +35,27 @@ function highlightBrand(text: string) {
 }
 
 export default function AboutTobias() {
+  const portrait = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const element = portrait.current;
+    if (!element) return;
+    let inView = false;
+    const synchronize = () => {
+      element.dataset.floating = String(inView && !document.hidden);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      synchronize();
+    });
+    observer.observe(element);
+    document.addEventListener('visibilitychange', synchronize);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', synchronize);
+    };
+  }, []);
+
   return (
     <section
       className={styles.section}
@@ -59,7 +80,9 @@ export default function AboutTobias() {
           </p>
         </div>
         <figure
+          ref={portrait}
           className={styles.portrait}
+          data-floating="false"
           data-scroll-reveal="right"
           data-reveal-delay="0.12"
         >
