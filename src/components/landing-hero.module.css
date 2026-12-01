@@ -423,10 +423,11 @@
     animation-play-state: running;
   }
   .hills {
-    width: 160%;
+    width: 100%;
+    bottom: calc(var(--grass-bottom) + 80px);
   }
   .grassFade {
-    height: calc(var(--grass-bottom) + 28px);
+    height: calc(var(--grass-bottom) + 80px + 28px);
     background: linear-gradient(
       to bottom,
       rgb(8 11 18 / 0),
