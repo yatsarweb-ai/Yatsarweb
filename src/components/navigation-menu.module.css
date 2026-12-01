@@ -1,0 +1,228 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100svh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: #fff;
+  font-family: var(--font-manrope), Arial, sans-serif;
+}
+.dialog::backdrop {
+  background: transparent;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(8 11 18 / 28%);
+  -webkit-backdrop-filter: blur(12px) saturate(0.85);
+  backdrop-filter: blur(12px) saturate(0.85);
+  opacity: 0;
+  transition: opacity 250ms var(--ease-out);
+}
+.dialog[data-visible='true'] .scrim {
+  opacity: 1;
+}
+.close {
+  position: absolute;
+  top: 1.4vw;
+  right: 2vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 50px;
+  min-width: 124px;
+  border: 0;
+  border-radius: 999px;
+  background: #eaeaec;
+  color: #111;
+  font-size: 12px;
+}
+.stack {
+  position: absolute;
+  top: calc(1.4vw + 66px);
+  right: 2vw;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(340px, calc(100% - 40px));
+  max-height: calc(100svh - 1.4vw - 86px);
+  padding: 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #2455f4 transparent;
+}
+.card {
+  flex-shrink: 0;
+  border: 1px solid rgb(183 201 244 / 10%);
+  border-radius: 18px;
+  background: rgb(8 11 18 / 94%);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  backdrop-filter: blur(16px) saturate(1.15);
+  opacity: 0;
+  transform: translateY(-12px) scale(0.97);
+  transform-origin: top right;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 250ms var(--ease-out);
+}
+.dialog[data-visible='true'] .card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.dialog[data-visible='true'] .emailCard {
+  transition-delay: 45ms;
+}
+.dialog[data-visible='true'] .logoCard {
+  transition-delay: 80ms;
+}
+.navigation {
+  padding: 16px 22px;
+}
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  gap: 16px;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    color 160ms ease;
+}
+.option svg {
+  color: #4778ff;
+}
+.dialog[data-visible='true'] .option {
+  opacity: 1;
+  transform: translateY(0);
+}
+.emailCard {
+  padding: 22px;
+}
+.emailCard h2 {
+  max-width: 230px;
+  font-size: 30px;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  margin-bottom: 20px;
+}
+.field {
+  display: flex;
+  align-items: center;
+  border-radius: 15px;
+  background: #161e30;
+  padding: 4px 6px 4px 14px;
+}
+.field:focus-within {
+  outline: 1px solid #4778ff;
+  outline-offset: 2px;
+}
+.field input {
+  min-width: 0;
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+.field input::placeholder {
+  color: #a1a9bc;
+  font-size: 13px;
+}
+.field button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 11px;
+  color: #fff;
+  background: #2455f4;
+}
+.notice {
+  margin-top: 10px;
+  color: #a1a9bc;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.logoCard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  padding: 18px;
+}
+.logoCard .logo {
+  width: 120px;
+  height: 36px;
+}
+.logoCard img {
+  filter: brightness(0) invert(1);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .option:hover {
+    color: #4778ff;
+  }
+}
+.option:focus-visible {
+  color: #4778ff;
+  outline-offset: 1px;
+}
+@media (max-width: 767px) {
+  .close {
+    top: 16px;
+    right: 20px;
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+    gap: 0;
+  }
+  .close span {
+    display: none;
+  }
+  .stack {
+    top: 76px;
+    right: 18px;
+    max-height: calc(100svh - 92px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .card,
+  .option {
+    transition: none;
+  }
+  .card,
+  .option {
+    transform: none;
+  }
+}

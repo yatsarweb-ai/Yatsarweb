@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import OfficialLogo from './official-logo';
 import HeroIsotype from './hero-isotype';
@@ -8,6 +8,7 @@ import HeroGlobe from './hero-globe';
 import { whatsappUrl } from '@/lib/content';
 import styles from './landing-hero.module.css';
 import useAdaptiveLogo from './use-adaptive-logo';
+import NavigationMenu from './navigation-menu';
 
 const words = [
   'Business',
@@ -17,17 +18,8 @@ const words = [
   'Company',
   'Business',
 ];
-const links = [
-  ['Inicio', 'inicio'],
-  ['Proyectos', 'proyectos'],
-  ['Servicios', 'servicios'],
-  ['Sobre mí', 'sobre-mi'],
-  ['Contacto', 'contacto'],
-];
 
 export default function LandingHero() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   useAdaptiveLogo(header);
   const wordArea = useRef<HTMLSpanElement>(null);
@@ -51,25 +43,6 @@ export default function LandingHero() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const key = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
-        menuButton.current?.focus();
-      }
-    };
-    const outside = (event: PointerEvent) => {
-      if (!header.current?.contains(event.target as Node)) setMenuOpen(false);
-    };
-    document.addEventListener('keydown', key);
-    document.addEventListener('pointerdown', outside);
-    return () => {
-      document.removeEventListener('keydown', key);
-      document.removeEventListener('pointerdown', outside);
-    };
-  }, [menuOpen]);
-
   return (
     <section
       className={styles.scene}
@@ -90,37 +63,8 @@ export default function LandingHero() {
             HABLEMOS
             <span className={styles.dot} aria-hidden="true" />
           </a>
-          <button
-            ref={menuButton}
-            type="button"
-            className={styles.menuButton}
-            aria-expanded={menuOpen}
-            aria-controls="hero-navigation"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            {menuOpen ? 'CERRAR' : 'MENÚ'}
-            <span className={styles.menuDots} aria-hidden="true">
-              <i />
-              <i />
-            </span>
-          </button>
+          <NavigationMenu home />
         </div>
-        <nav
-          id="hero-navigation"
-          className={styles.menu}
-          aria-label="Navegación principal"
-          hidden={!menuOpen}
-        >
-          {links.map(([label, id]) => (
-            <a
-              key={id}
-              href={id === 'proyectos' ? '/proyectos' : `#${id}`}
-              onClick={() => setMenuOpen(false)}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
       </header>
 
       <picture className={styles.mobileHills}>
