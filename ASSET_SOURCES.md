@@ -47,3 +47,6 @@ Fotografías adjuntas por el usuario, copiadas sin alterar a public/services/:
 - automatizacion.png: 12e141d0-85c5-42fc-b5b8-e27345892ce8.png.
 
 Textos, funcionalidades, rutas y fotografías de servicios se configuran en src/lib/service-details.ts. Las páginas individuales se generan estáticamente desde esos datos. El WhatsApp utiliza la configuración central existente.
+
+## Césped exclusivo para móvil
+public/hero/hero-grass-mobile.png: PNG original adjunto por el usuario como Valle de hierba exuberante con flores silvestres.png (1086 × 1448, con transparencia). Copiado sin editar; se presenta completo y proporcional solo hasta 767px. El escritorio conserva public/hero/hero-grass.png.

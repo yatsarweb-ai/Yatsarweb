@@ -123,6 +123,21 @@ export default function LandingHero() {
         </nav>
       </header>
 
+      <picture className={styles.mobileHills}>
+        <source
+          media="(max-width: 767px)"
+          srcSet="/hero/hero-grass-mobile.png"
+        />
+        <Image
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          alt=""
+          width={1086}
+          height={1448}
+          unoptimized
+          loading="eager"
+          draggable={false}
+        />
+      </picture>
       <Image
         className={styles.hills}
         src="/hero/hero-grass.png"
