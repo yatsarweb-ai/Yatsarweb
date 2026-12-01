@@ -1408,6 +1408,14 @@ h2 em {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal]:is(h1, h2, h3, p),
+  [data-heading-letter],
+  [data-project-aside],
+  [data-project-category],
+  [data-project-letter],
+  [data-service-heading] {
+    filter: none !important;
+  }
   html {
     scroll-behavior: auto;
   }

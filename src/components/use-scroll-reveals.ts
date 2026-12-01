@@ -24,16 +24,19 @@ export default function useScrollReveals(scope: RefObject<HTMLElement | null>) {
             .querySelectorAll<HTMLElement>('[data-scroll-reveal]')
             .forEach((element, index) => {
               const direction = element.dataset.scrollReveal;
+              const isText = element.matches('h1, h2, h3, p');
               const tween = gsap.fromTo(
                 element,
                 {
                   opacity: 0,
+                  ...(isText ? { filter: 'blur(4px)' } : {}),
                   x:
                     direction === 'left' ? -20 : direction === 'right' ? 20 : 0,
                   y: direction === 'left' || direction === 'right' ? 0 : 22,
                 },
                 {
                   opacity: 1,
+                  ...(isText ? { filter: 'blur(0px)' } : {}),
                   x: 0,
                   y: 0,
                   duration: 0.55,

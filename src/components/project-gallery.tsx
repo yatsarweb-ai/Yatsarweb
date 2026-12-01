@@ -66,9 +66,10 @@ export default function ProjectGallery({
               })
               .fromTo(
                 '[data-heading-letter]',
-                { yPercent: 110 },
+                { yPercent: 110, filter: 'blur(4px)' },
                 {
                   yPercent: 0,
+                  filter: 'blur(0px)',
                   duration: 1.1,
                   delay: 0.05,
                   stagger: 0.035,
@@ -78,8 +79,8 @@ export default function ProjectGallery({
               )
               .fromTo(
                 '[data-project-aside]',
-                { opacity: 0, y: 20 },
-                { opacity: 1, y: 0, duration: 1, ease },
+                { opacity: 0, y: 20, filter: 'blur(4px)' },
+                { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, ease },
                 0.5,
               );
 
@@ -111,14 +112,20 @@ export default function ProjectGallery({
                 )
                 .fromTo(
                   card.querySelector('[data-project-category]'),
-                  { opacity: 0, y: 14 },
-                  { opacity: 1, y: 0, duration: 0.9, ease },
+                  { opacity: 0, y: 14, filter: 'blur(4px)' },
+                  { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease },
                   0.3 + delay,
                 )
                 .fromTo(
                   card.querySelectorAll('[data-project-letter]'),
-                  { yPercent: 110 },
-                  { yPercent: 0, duration: 0.9, stagger: 0.03, ease },
+                  { yPercent: 110, filter: 'blur(4px)' },
+                  {
+                    yPercent: 0,
+                    filter: 'blur(0px)',
+                    duration: 0.9,
+                    stagger: 0.03,
+                    ease,
+                  },
                   0.25 + delay,
                 );
               cards.set(card, timeline);

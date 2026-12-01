@@ -33,9 +33,10 @@ export default function ServiceSection() {
         media.add('(prefers-reduced-motion: no-preference)', () => {
           gsap.fromTo(
             '[data-service-heading]',
-            { opacity: 0, y: 28 },
+            { opacity: 0, y: 28, filter: 'blur(4px)' },
             {
               opacity: 1,
+              filter: 'blur(0px)',
               y: 0,
               duration: 0.8,
               ease: 'power3.out',
