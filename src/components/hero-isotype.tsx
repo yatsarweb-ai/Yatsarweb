@@ -148,6 +148,10 @@ export default function HeroIsotype() {
           draggable={false}
         />
       </div>
+      <div className={styles.futureIndicator}>
+        <span className={styles.futurePulse} aria-hidden="true" />
+        <span>EL FUTURO SE CONSTRUYE</span>
+      </div>
     </div>
   );
 }
